@@ -8,6 +8,7 @@ import { PassPhoneScreen } from './components/PassPhoneScreen';
 import { ResultScreen } from './components/ResultScreen';
 import { SettingsModal } from './components/SettingsModal';
 import { SetupScreen } from './components/SetupScreen';
+import { WelcomeSplash } from './components/WelcomeSplash';
 import { WinnerScreen } from './components/WinnerScreen';
 import type {
   CreatedQuestion,
@@ -64,7 +65,8 @@ export default function App() {
   const [muted, setMuted] = useState<boolean>(() => loadMutedPreference());
   const [savedPlayers, setSavedPlayers] = useState<PlayerDraft[]>(() => loadSavedPlayerDrafts());
 
-  // Modals
+  // Splash & Modals
+  const [showSplash, setShowSplash] = useState(true);
   const [showHowToPlay, setShowHowToPlay] = useState(false);
   const [showSettings, setShowSettings] = useState(false);
   const [confirmAction, setConfirmAction] = useState<'exit' | 'restart-round' | null>(null);
@@ -363,6 +365,8 @@ export default function App() {
 
   return (
     <div className="min-h-dvh flex flex-col">
+      {showSplash && <WelcomeSplash onComplete={() => setShowSplash(false)} />}
+
       {/* Top Bar */}
       <header className="sticky top-0 z-30 border-b border-pink-100/80 bg-white/75 backdrop-blur-md">
         <div className="mx-auto flex max-w-2xl items-center justify-between gap-2 px-4 py-3">
@@ -587,6 +591,36 @@ export default function App() {
           />
         )}
       </main>
+
+      {/* Creator Credit Footer */}
+      <footer className="mt-auto border-t border-pink-200/50 bg-white/40 backdrop-blur-xs">
+        <div className="mx-auto max-w-2xl px-4 py-4 text-center text-[13px] sm:text-sm text-slate-600/80">
+          <p className="font-medium">Game buatan Adimas Prawit Akbar Setiawan</p>
+          <div className="mt-1 flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+            <a
+              href="https://instagram.com/admsakbrr_"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="Instagram @admsakbrr_"
+              className="font-medium text-pink-700/75 hover:text-pink-600 hover:underline underline-offset-2 transition-colors"
+            >
+              @admsakbrr_
+            </a>
+            <span aria-hidden="true" className="text-pink-300">
+              •
+            </span>
+            <a
+              href="https://github.com/AdimasPrawitAkbarSetiawan"
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="GitHub AdimasPrawitAkbarSetiawan"
+              className="font-medium text-pink-700/75 hover:text-pink-600 hover:underline underline-offset-2 transition-colors"
+            >
+              GitHub
+            </a>
+          </div>
+        </div>
+      </footer>
 
       {/* Modals */}
       <HowToPlayModal open={showHowToPlay} onClose={() => setShowHowToPlay(false)} />
