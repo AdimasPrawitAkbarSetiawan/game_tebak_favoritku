@@ -102,28 +102,97 @@ export function WelcomeSplash({ onComplete }: WelcomeSplashProps) {
           style={{ '--stagger': '0.05s' } as CSSProperties}
         >
           <span>💖</span>
-          <span>Tebak Aku: Party Edition</span>
+          <span>Tebak Favoritku: Party Edition</span>
         </span>
       </div>
 
       {/* Center Welcome Content */}
-      <div className="relative z-10 mx-auto flex max-w-xl flex-col items-center space-y-5">
-        <h1
-          className="splash-rise-in font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight drop-shadow-sm"
-          style={{ '--stagger': '0.2s' } as CSSProperties}
+      <div className="relative z-10 mx-auto flex max-w-2xl flex-col items-center space-y-5">
+        {/* Cute Animated Mini-Scene: "Ayo tebak aku!" vs Confused Guesser */}
+        <div
+          aria-hidden="true"
+          className="splash-rise-in flex items-end justify-center gap-5 sm:gap-10 pt-1"
+          style={{ '--stagger': '0.12s' } as CSSProperties}
         >
-          Selamat Datang di Game Buatan Adimas{' '}
+          {/* Left Character: Playful Star teasing "Ayo tebak aku! Tebak aku!" */}
+          <div className="flex flex-col items-center">
+            <div
+              className="splash-bubble-bob relative mb-2.5 rounded-2xl bg-white px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-pink-600 shadow-lg"
+              style={{ '--b-delay': '0s' } as CSSProperties}
+            >
+              Ayo tebak aku! Tebak aku! 😜
+              <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-white" />
+            </div>
+            <div className="relative">
+              <div className="splash-excited-hop flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-3xl bg-white/25 text-4xl sm:text-5xl shadow-lg backdrop-blur-sm border-2 border-white/40">
+                🤭
+              </div>
+              <span className="splash-question-pop absolute -left-3 -top-2 text-base sm:text-lg" style={{ '--q-delay': '0.2s' } as CSSProperties}>
+                ✨
+              </span>
+            </div>
+          </div>
+
+          {/* Right Character: Cute Confused Guesser with floating "?" */}
+          <div className="flex flex-col items-center">
+            <div
+              className="splash-bubble-bob relative mb-2.5 rounded-2xl bg-amber-200 px-3 py-1.5 text-[11px] sm:text-xs font-extrabold text-amber-950 shadow-lg"
+              style={{ '--b-delay': '0.45s' } as CSSProperties}
+            >
+              Hmm... yang mana ya?! 😵‍💫
+              <span className="absolute -bottom-1.5 left-1/2 h-3 w-3 -translate-x-1/2 rotate-45 bg-amber-200" />
+            </div>
+            <div className="relative">
+              <div className="splash-confused-tilt flex h-16 w-16 sm:h-20 sm:w-20 items-center justify-center rounded-3xl bg-white/20 text-4xl sm:text-5xl shadow-lg backdrop-blur-sm border-2 border-white/35">
+                🤔
+              </div>
+              <span
+                className="splash-question-pop absolute -right-3 -top-3 text-base sm:text-lg font-extrabold text-amber-200 drop-shadow"
+                style={{ '--q-delay': '0s' } as CSSProperties}
+              >
+                ❓
+              </span>
+              <span
+                className="splash-question-pop absolute -left-2 -top-4 text-sm sm:text-base font-extrabold text-white drop-shadow"
+                style={{ '--q-delay': '0.65s' } as CSSProperties}
+              >
+                ?
+              </span>
+              <span
+                className="splash-question-pop absolute right-1 -top-5 text-xs sm:text-sm font-extrabold text-pink-100 drop-shadow"
+                style={{ '--q-delay': '1.25s' } as CSSProperties}
+              >
+                ⁉️
+              </span>
+            </div>
+          </div>
+        </div>
+
+        <h1
+          className="splash-rise-in max-w-xl font-display text-3xl sm:text-5xl font-bold tracking-tight leading-tight drop-shadow-sm"
+          style={{ '--stagger': '0.24s' } as CSSProperties}
+        >
+          Selamat Datang di Game Tebak Favoritku{' '}
           <span className="splash-wave" role="img" aria-label="lambaian tangan">
             👋
           </span>
         </h1>
 
-        <p
-          className="splash-rise-in text-sm sm:text-lg font-medium text-pink-50/95 max-w-md leading-relaxed"
+        <div
+          className="splash-fade-in flex flex-col items-center text-center"
           style={{ '--stagger': '0.45s' } as CSSProperties}
         >
-          Dibuat dengan ❤️ oleh Adimas Prawit Akbar Setiawan
-        </p>
+          <div
+            aria-hidden="true"
+            className="mb-4 h-[2px] w-10 rounded-full bg-white/45"
+          />
+          <span className="text-[12px] sm:text-[13px] font-medium uppercase tracking-[0.2em] text-white/70">
+            DIBUAT OLEH
+          </span>
+          <p className="mt-1 max-w-xs sm:max-w-none text-[18px] sm:text-[20px] font-semibold text-white leading-snug sm:whitespace-nowrap">
+            Mikuwuww Games by Adimas Prawit Akbar Setiawan
+          </p>
+        </div>
 
         <div
           className="splash-rise-in pt-3 flex flex-col items-center gap-3 w-full max-w-xs"
